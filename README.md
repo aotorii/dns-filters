@@ -1,0 +1,1 @@
+A DNS filters convertor for convenience purposes.

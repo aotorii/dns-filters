@@ -1,0 +1,10 @@
+sources:
+  - name: stevenblack
+    url: https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+    format: hosts
+    target: RejectConnect
+
+  - name: hagezi-pro
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt
+    format: wildcard
+    target: RejectConnect
