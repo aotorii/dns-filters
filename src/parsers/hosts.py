@@ -19,9 +19,8 @@ class HostsParser(BaseParser):
         "broadcasthost",
     }
 
-    def __init__(self, source="unknown", target="REJECT"):
+    def __init__(self, source="unknown"):
         self.source = source
-        self.target = target
 
     def parse(self, content: str) -> list[Rule]:
         rules = []
@@ -61,7 +60,6 @@ class HostsParser(BaseParser):
                         type="DOMAIN",
                         value=domain,
                         source=self.source,
-                        target="REJECT",
                     )
                 )
         return rules

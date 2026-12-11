@@ -17,9 +17,6 @@ def create_parsers(config):
     parsers = []
     for source in config["sources"]:
         parser_class = get_parser(source["format"])
-        parser = parser_class(
-            source=source["name"],
-            target=source.get("target", "REJECT"),
-        )
+        parser = parser_class(source=source["name"])
         parsers.append(parser)
     return parsers

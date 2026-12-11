@@ -7,7 +7,7 @@ class MihomoYamlExporter:
     def export(self, rules, output_path):
         payload = []
         for rule in rules:
-            line = f"{rule.type},{rule.value},{rule.target}"
+            line = f"{rule.type},{rule.value}"
             payload.append(line)
         data = {"payload": payload}
         output_path = Path(output_path)

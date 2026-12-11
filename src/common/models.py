@@ -6,4 +6,3 @@ class Rule:
     type: str
     value: str
     source: str = ""
-    target: str = "REJECT"

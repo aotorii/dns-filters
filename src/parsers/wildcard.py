@@ -6,16 +6,15 @@ from utils import is_valid_domain
 
 @register_parser("wildcard")
 class WildcardParser(BaseParser):
-    def __init__(self, source="unknown", target="REJECT"):
+    def __init__(self, source="unknown"):
         self.source = source
-        self.target = target
 
     def parse(self, content: str) -> list[Rule]:
         rules = []
         seen = set()
 
         for line in content.splitlines():
-            domain = line.strip().lower().rstrip(".")
+            domain = line.split("#", 1)[0].strip().lower().rstrip(".")
             if not domain or domain.startswith("#"):
                 continue
 
@@ -36,7 +35,6 @@ class WildcardParser(BaseParser):
                     type=rule_type,
                     value=domain,
                     source=self.source,
-                    target=self.target,
                 )
             )
         return rules
